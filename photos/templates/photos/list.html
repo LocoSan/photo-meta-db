@@ -1,0 +1,18 @@
+﻿{% extends 'photos/base.html' %}
+
+{% block content %}
+<h2>Сохранённые файлы</h2>
+
+{% for item in photos %}
+<div class="card">
+    <small>{{ item.file }}</small>
+    <h3>{{ item.data.title }}</h3>
+    <p>Автор: {{ item.data.author }}, дата: {{ item.data.date_taken }}</p>
+    <p>Размер: {{ item.data.width }} × {{ item.data.height }}</p>
+    <p>Ссылка: <a href="{{ item.data.url }}">{{ item.data.url }}</a></p>
+    <p>Теги: {{ item.data.tags|join:", " }}</p>
+</div>
+{% empty %}
+<p>На сервере нет ни одного файла.</p>
+{% endfor %}
+{% endblock %}

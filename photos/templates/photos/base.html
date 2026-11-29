@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Метаданные фотографий</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        nav a {
+            margin-right: 16px;
+        }
+
+        .errors {
+            background: #fde8e8;
+            padding: 10px 16px;
+            border-left: 4px solid #c00;
+        }
+
+        .ok {
+            background: #e6f6e6;
+            padding: 10px 16px;
+            border-left: 4px solid #2a2;
+        }
+
+        .card {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 6px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'list' %}">Все файлы</a>
+        <a href="{% url 'add' %}">Добавить через форму</a>
+        <a href="{% url 'upload' %}">Загрузить файл</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

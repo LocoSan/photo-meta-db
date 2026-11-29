@@ -1,0 +1,26 @@
+{% extends 'photos/base.html' %}
+
+{% block content %}
+<h2>Добавить фотографию</h2>
+
+{% if errors %}
+<div class="errors">
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% if saved %}
+<div class="ok">Сохранено в файл {{ saved }}</div>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    <label>Название <input name="title"></label>
+    <label>Ссылка (URL) <input name="url"></label>
+    <label>Автор <input name="author"></label>
+    <label>Дата съёмки <input type="date" name="date_taken"></label>
+    <label>Ширина (px) <input name="width"></label>
+    <label>Высота (px) <input name="height"></label>
+    <label>Теги через запятую <input name="tags"></label>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}
