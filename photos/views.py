@@ -8,6 +8,9 @@ from django.views.decorators.http import require_POST
 from .models import Photo
 from .storage import validate_photo, save_photo, list_photos
 
+from django.db.models import Q
+from django.http import JsonResponse
+
 
 def add_photo(request):
     errors = []
@@ -137,3 +140,23 @@ def edit_photo(request, pk):
 def delete_photo(request, pk):
     get_object_or_404(Photo, pk=pk).delete()
     return redirect(reverse('list') + '?source=db')
+
+def search_photos(request):
+    q = request.GET.get('q', '').strip()
+    photos = Photo.objects.order_by('-id')
+    if q:
+        photos = photos.filter(
+            Q(title__icontains=q) | Q(author__icontains=q) |
+            Q(url__icontains=q) | Q(tags__icontains=q)
+        )
+    results = [{
+        'id': p.pk,
+        'title': p.title,
+        'author': p.author,
+        'date_taken': p.date_taken.strftime('%Y-%m-%d'),
+        'width': p.width,
+        'height': p.height,
+        'url': p.url,
+        'tags': p.tags,
+    } for p in photos]
+    return JsonResponse({'results': results})

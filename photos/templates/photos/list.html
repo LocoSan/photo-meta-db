@@ -11,23 +11,55 @@
 </p>
 
 {% if source == 'db' %}
-    {% for p in photos %}
-<div class="card">
-    <h3>{{ p.title }}</h3>
-    <p>Автор: {{ p.author }}, дата: {{ p.date_taken|date:"Y-m-d" }}</p>
-    <p>Размер: {{ p.width }} × {{ p.height }}</p>
-    <p>Ссылка: <a href="{{ p.url }}">{{ p.url }}</a></p>
-    <p>Теги: {{ p.tags }}</p>
-    <a href="{% url 'edit' p.pk %}">Редактировать</a>
-    <form method="post" action="{% url 'delete' p.pk %}" style="display:inline"
-          onsubmit="return confirm('Удалить запись?')">
-        {% csrf_token %}
-        <button type="submit">Удалить</button>
-    </form>
-</div>
-    {% empty %}
-<p>В базе данных пока нет записей.</p>
-    {% endfor %}
+<input type="text" id="q" placeholder="Поиск по названию, автору, ссылке, тегам">
+<div id="results"></div>
+
+<script>
+    const resultsBox = document.getElementById('results');
+    const input = document.getElementById('q');
+    const csrf = '{{ csrf_token }}';
+    let timer = null;
+
+    function esc(s) {
+        const d = document.createElement('div');
+        d.textContent = s;
+        return d.innerHTML;
+    }
+
+    function render(items) {
+        if (items.length === 0) {
+            resultsBox.innerHTML = '<p>Ничего не найдено.</p>';
+            return;
+        }
+        resultsBox.innerHTML = items.map(p => `
+            <div class="card">
+                <h3>${esc(p.title)}</h3>
+                <p>Автор: ${esc(p.author)}, дата: ${esc(p.date_taken)}</p>
+                <p>Размер: ${p.width} × ${p.height}</p>
+                <p>Ссылка: <a href="${esc(p.url)}">${esc(p.url)}</a></p>
+                <p>Теги: ${esc(p.tags)}</p>
+                <a href="/edit/${p.id}/">Редактировать</a>
+                <form method="post" action="/delete/${p.id}/" style="display:inline"
+                      onsubmit="return confirm('Удалить запись?')">
+                    <input type="hidden" name="csrfmiddlewaretoken" value="${csrf}">
+                    <button type="submit">Удалить</button>
+                </form>
+            </div>`).join('');
+    }
+
+    function load() {
+        fetch('/search/?q=' + encodeURIComponent(input.value))
+            .then(r => r.json())
+            .then(data => render(data.results));
+    }
+
+    input.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(load, 250);
+    });
+
+    load();
+</script>
 {% else %}
     {% for item in photos %}
 <div class="card">
