@@ -8,8 +8,8 @@
     <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
 </div>
 {% endif %}
-{% if saved %}
-<div class="ok">Сохранено в файл {{ saved }}</div>
+{% if message %}
+<div class="ok">{{ message }}</div>
 {% endif %}
 
 <form method="post">
@@ -21,6 +21,13 @@
     <label>Ширина (px) <input name="width"></label>
     <label>Высота (px) <input name="height"></label>
     <label>Теги через запятую <input name="tags"></label>
+    <label>
+        Куда сохранить:
+        <select name="target">
+            <option value="file">В файл (JSON)</option>
+            <option value="db">В базу данных</option>
+        </select>
+    </label>
     <button type="submit">Сохранить</button>
 </form>
 {% endblock %}
