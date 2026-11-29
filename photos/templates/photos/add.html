@@ -1,33 +1,35 @@
 {% extends 'photos/base.html' %}
 
 {% block content %}
-<h2>Добавить фотографию</h2>
+<h2 class="mb-3">Добавить фотографию</h2>
 
 {% if errors %}
-<div class="errors">
-    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+<div class="alert alert-danger">
+    <ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
 </div>
 {% endif %}
 {% if message %}
-<div class="ok">{{ message }}</div>
+<div class="alert alert-info">{{ message }}</div>
 {% endif %}
 
-<form method="post">
+<form method="post" class="card card-body">
     {% csrf_token %}
-    <label>Название <input name="title"></label>
-    <label>Ссылка (URL) <input name="url"></label>
-    <label>Автор <input name="author"></label>
-    <label>Дата съёмки <input type="date" name="date_taken"></label>
-    <label>Ширина (px) <input name="width"></label>
-    <label>Высота (px) <input name="height"></label>
-    <label>Теги через запятую <input name="tags"></label>
-    <label>
-        Куда сохранить:
-        <select name="target">
+    <div class="mb-3"><label class="form-label">Название</label><input class="form-control" name="title"></div>
+    <div class="mb-3"><label class="form-label">Ссылка (URL)</label><input class="form-control" name="url"></div>
+    <div class="mb-3"><label class="form-label">Автор</label><input class="form-control" name="author"></div>
+    <div class="mb-3"><label class="form-label">Дата съёмки</label><input class="form-control" type="date" name="date_taken"></div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label class="form-label">Ширина (px)</label><input class="form-control" name="width"></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Высота (px)</label><input class="form-control" name="height"></div>
+    </div>
+    <div class="mb-3"><label class="form-label">Теги через запятую</label><input class="form-control" name="tags"></div>
+    <div class="mb-3">
+        <label class="form-label">Куда сохранить</label>
+        <select class="form-select" name="target">
             <option value="file">В файл (JSON)</option>
             <option value="db">В базу данных</option>
         </select>
-    </label>
-    <button type="submit">Сохранить</button>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
 </form>
 {% endblock %}

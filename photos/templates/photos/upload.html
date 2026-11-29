@@ -1,21 +1,24 @@
 {% extends 'photos/base.html' %}
 
 {% block content %}
-<h2>Загрузить JSON-файл</h2>
+<h2 class="mb-3">Загрузить JSON-файл</h2>
 
 {% if errors %}
-<div class="errors">
-    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+<div class="alert alert-danger">
+    <ul class="mb-1">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
     Файл отклонён и не сохранён.
 </div>
 {% endif %}
 {% if saved %}
-<div class="ok">Файл принят и сохранён как {{ saved }}</div>
+<div class="alert alert-success">Файл принят и сохранён как {{ saved }}</div>
 {% endif %}
 
-<form method="post" enctype="multipart/form-data">
+<form method="post" enctype="multipart/form-data" class="card card-body">
     {% csrf_token %}
-    <label>Файл .json <input type="file" name="file" accept=".json"></label>
-    <button type="submit">Загрузить</button>
+    <div class="mb-3">
+        <label class="form-label">Файл .json</label>
+        <input class="form-control" type="file" name="file" accept=".json">
+    </div>
+    <button type="submit" class="btn btn-primary">Загрузить</button>
 </form>
 {% endblock %}

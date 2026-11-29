@@ -1,24 +1,28 @@
 {% extends 'photos/base.html' %}
 
 {% block content %}
-<h2>Редактирование записи</h2>
+<h2 class="mb-3">Редактирование записи</h2>
 
 {% if errors %}
-<div class="errors">
-    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+<div class="alert alert-danger">
+    <ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
 </div>
 {% endif %}
 
-<form method="post">
+<form method="post" class="card card-body">
     {% csrf_token %}
-    <label>Название <input name="title" value="{{ values.title }}"></label>
-    <label>Ссылка (URL) <input name="url" value="{{ values.url }}"></label>
-    <label>Автор <input name="author" value="{{ values.author }}"></label>
-    <label>Дата съёмки <input type="date" name="date_taken" value="{{ values.date_taken }}"></label>
-    <label>Ширина (px) <input name="width" value="{{ values.width }}"></label>
-    <label>Высота (px) <input name="height" value="{{ values.height }}"></label>
-    <label>Теги через запятую <input name="tags" value="{{ values.tags }}"></label>
-    <button type="submit">Сохранить</button>
-    <a href="{% url 'list' %}?source=db">Отмена</a>
+    <div class="mb-3"><label class="form-label">Название</label><input class="form-control" name="title" value="{{ values.title }}"></div>
+    <div class="mb-3"><label class="form-label">Ссылка (URL)</label><input class="form-control" name="url" value="{{ values.url }}"></div>
+    <div class="mb-3"><label class="form-label">Автор</label><input class="form-control" name="author" value="{{ values.author }}"></div>
+    <div class="mb-3"><label class="form-label">Дата съёмки</label><input class="form-control" type="date" name="date_taken" value="{{ values.date_taken }}"></div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label class="form-label">Ширина (px)</label><input class="form-control" name="width" value="{{ values.width }}"></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Высота (px)</label><input class="form-control" name="height" value="{{ values.height }}"></div>
+    </div>
+    <div class="mb-3"><label class="form-label">Теги через запятую</label><input class="form-control" name="tags" value="{{ values.tags }}"></div>
+    <div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a class="btn btn-outline-secondary" href="{% url 'list' %}?source=db">Отмена</a>
+    </div>
 </form>
 {% endblock %}

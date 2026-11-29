@@ -1,17 +1,15 @@
 ﻿{% extends 'photos/base.html' %}
 
 {% block content %}
-<h2>Сохранённые данные</h2>
+<h2 class="mb-3">Сохранённые данные</h2>
 
-<p>
-    Источник:
-    {% if source == 'files' %}<b>Файлы JSON</b>{% else %}<a href="?source=files">Файлы JSON</a>{% endif %}
-    |
-    {% if source == 'db' %}<b>База данных</b>{% else %}<a href="?source=db">База данных</a>{% endif %}
-</p>
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item"><a class="nav-link {% if source == 'files' %}active{% endif %}" href="?source=files">Файлы JSON</a></li>
+    <li class="nav-item"><a class="nav-link {% if source == 'db' %}active{% endif %}" href="?source=db">База данных</a></li>
+</ul>
 
 {% if source == 'db' %}
-<input type="text" id="q" placeholder="Поиск по названию, автору, ссылке, тегам">
+<input type="text" id="q" class="form-control mb-3" placeholder="Поиск по названию, автору, ссылке, тегам">
 <div id="results"></div>
 
 <script>
@@ -28,22 +26,24 @@
 
     function render(items) {
         if (items.length === 0) {
-            resultsBox.innerHTML = '<p>Ничего не найдено.</p>';
+            resultsBox.innerHTML = '<div class="alert alert-secondary">Ничего не найдено.</div>';
             return;
         }
         resultsBox.innerHTML = items.map(p => `
-            <div class="card">
-                <h3>${esc(p.title)}</h3>
-                <p>Автор: ${esc(p.author)}, дата: ${esc(p.date_taken)}</p>
-                <p>Размер: ${p.width} × ${p.height}</p>
-                <p>Ссылка: <a href="${esc(p.url)}">${esc(p.url)}</a></p>
-                <p>Теги: ${esc(p.tags)}</p>
-                <a href="/edit/${p.id}/">Редактировать</a>
-                <form method="post" action="/delete/${p.id}/" style="display:inline"
-                      onsubmit="return confirm('Удалить запись?')">
-                    <input type="hidden" name="csrfmiddlewaretoken" value="${csrf}">
-                    <button type="submit">Удалить</button>
-                </form>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">${esc(p.title)}</h5>
+                    <p class="mb-1">Автор: ${esc(p.author)}, дата: ${esc(p.date_taken)}</p>
+                    <p class="mb-1">Размер: ${p.width} × ${p.height}</p>
+                    <p class="mb-1">Ссылка: <a href="${esc(p.url)}">${esc(p.url)}</a></p>
+                    <p class="mb-2">Теги: ${esc(p.tags)}</p>
+                    <a class="btn btn-sm btn-outline-primary" href="/edit/${p.id}/">Редактировать</a>
+                    <form method="post" action="/delete/${p.id}/" class="d-inline"
+                          onsubmit="return confirm('Удалить запись?')">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="${csrf}">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                    </form>
+                </div>
             </div>`).join('');
     }
 
@@ -62,16 +62,18 @@
 </script>
 {% else %}
     {% for item in photos %}
-<div class="card">
-    <small>{{ item.file }}</small>
-    <h3>{{ item.data.title }}</h3>
-    <p>Автор: {{ item.data.author }}, дата: {{ item.data.date_taken }}</p>
-    <p>Размер: {{ item.data.width }} × {{ item.data.height }}</p>
-    <p>Ссылка: <a href="{{ item.data.url }}">{{ item.data.url }}</a></p>
-    <p>Теги: {{ item.data.tags|join:", " }}</p>
+<div class="card mb-3">
+    <div class="card-body">
+        <h6 class="text-muted">{{ item.file }}</h6>
+        <h5 class="card-title">{{ item.data.title }}</h5>
+        <p class="mb-1">Автор: {{ item.data.author }}, дата: {{ item.data.date_taken }}</p>
+        <p class="mb-1">Размер: {{ item.data.width }} × {{ item.data.height }}</p>
+        <p class="mb-1">Ссылка: <a href="{{ item.data.url }}">{{ item.data.url }}</a></p>
+        <p class="mb-0">Теги: {{ item.data.tags|join:", " }}</p>
+    </div>
 </div>
     {% empty %}
-<p>На сервере нет ни одного файла.</p>
+<div class="alert alert-secondary">На сервере нет ни одного файла.</div>
     {% endfor %}
 {% endif %}
 {% endblock %}
