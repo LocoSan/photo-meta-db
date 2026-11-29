@@ -1,9 +1,29 @@
 ﻿{% extends 'photos/base.html' %}
 
 {% block content %}
-<h2>Сохранённые файлы</h2>
+<h2>Сохранённые данные</h2>
 
-{% for item in photos %}
+<p>
+    Источник:
+    {% if source == 'files' %}<b>Файлы JSON</b>{% else %}<a href="?source=files">Файлы JSON</a>{% endif %}
+    |
+    {% if source == 'db' %}<b>База данных</b>{% else %}<a href="?source=db">База данных</a>{% endif %}
+</p>
+
+{% if source == 'db' %}
+    {% for p in photos %}
+<div class="card">
+    <h3>{{ p.title }}</h3>
+    <p>Автор: {{ p.author }}, дата: {{ p.date_taken|date:"Y-m-d" }}</p>
+    <p>Размер: {{ p.width }} × {{ p.height }}</p>
+    <p>Ссылка: <a href="{{ p.url }}">{{ p.url }}</a></p>
+    <p>Теги: {{ p.tags }}</p>
+</div>
+    {% empty %}
+<p>В базе данных пока нет записей.</p>
+    {% endfor %}
+{% else %}
+    {% for item in photos %}
 <div class="card">
     <small>{{ item.file }}</small>
     <h3>{{ item.data.title }}</h3>
@@ -12,7 +32,8 @@
     <p>Ссылка: <a href="{{ item.data.url }}">{{ item.data.url }}</a></p>
     <p>Теги: {{ item.data.tags|join:", " }}</p>
 </div>
-{% empty %}
+    {% empty %}
 <p>На сервере нет ни одного файла.</p>
-{% endfor %}
+    {% endfor %}
+{% endif %}
 {% endblock %}

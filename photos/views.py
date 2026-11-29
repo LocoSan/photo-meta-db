@@ -74,4 +74,10 @@ def upload_photo(request):
 
 
 def photo_list(request):
-    return render(request, 'photos/list.html', {'photos': list_photos()})
+    source = request.GET.get('source', 'files')
+    if source == 'db':
+        photos = Photo.objects.order_by('-id')
+    else:
+        source = 'files'
+        photos = list_photos()
+    return render(request, 'photos/list.html', {'source': source, 'photos': photos})
