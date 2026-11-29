@@ -142,13 +142,13 @@ def delete_photo(request, pk):
     return redirect(reverse('list') + '?source=db')
 
 def search_photos(request):
-    q = request.GET.get('q', '').strip()
+    q = request.GET.get('q', '').strip().lower()
     photos = Photo.objects.order_by('-id')
     if q:
-        photos = photos.filter(
-            Q(title__icontains=q) | Q(author__icontains=q) |
-            Q(url__icontains=q) | Q(tags__icontains=q)
-        )
+        photos = [
+            p for p in photos
+            if q in '\n'.join([p.title, p.author, p.url, p.tags]).lower()
+        ]
     results = [{
         'id': p.pk,
         'title': p.title,
